@@ -21,6 +21,7 @@
     "/elements",
     "/sections",
     "/_tpl",
+    "/skills",
     "*.scss",
     "*.json",
     "*.js",
