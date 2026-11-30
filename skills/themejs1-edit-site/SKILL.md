@@ -2,8 +2,8 @@
 name: themejs1-edit-site
 description: >-
   Bestehende Kundenseiten mit @leuffen/themejs1 bearbeiten oder aus dessen
-  _tpl-Vorlagen ergänzen. Für Markdown-Inhalte, Bilder, Front Matter und
-  redaktionelle Überarbeitungen verwenden; Jekyll-Struktur, Kundendaten und
+  _tpl-Vorlagen ergänzen. Für Markdown-Inhalte, Bilder, Front Matter,
+  Urlaubsschaltung, Öffnungszeiten und redaktionelle Überarbeitungen verwenden; Jekyll-Struktur, Kundendaten und
   JodaStyle-Elemente erhalten. Nicht für ThemeJS2 oder die Entwicklung neuer
   Renderer verwenden.
 ---
@@ -61,6 +61,83 @@ Pflege Adresse, Telefon und Öffnungszeiten an der bereits vorgesehenen Stelle
 in `docs/_data/`, wenn ihre Änderung beauftragt ist. Erhalte bestehende
 `site.data`-Referenzen und Includes wie `el/address.html`; dupliziere
 Stammdaten nicht im Fließtext. Ändere Rechtsseiten nur im beauftragten Umfang.
+
+## Urlaubsschaltung und aktuelle Meldungen
+
+Pflege Urlaubszeiten, Praxisschließungen und zeitlich begrenzte Hinweise in
+`docs/_data/openhours.yml` unter `vacation:`. Erhalte `_editor: openhours/v1`
+und die normalen Öffnungszeiten unter `table` und `json`. Nicht dieselbe
+Meldung zusätzlich in den Markdown-Seiten pflegen.
+
+- `title`: Sichtbarer Titel der Meldung. **Nenne den tatsächlichen
+  Urlaubs-/Schließungszeitraum immer im Titel** (einschließlich Jahr, wenn
+  zur Eindeutigkeit nötig). Die Schaltzeiten werden nicht automatisch
+  als Datumstext angezeigt.
+- `from` und `till`: Steuerdaten für die Anzeige, als zitierte ISO-Datumswerte
+  `YYYY-MM-DD`. `from` ist der Beginn der Popup-Freigabe, nicht der Beginn
+  der Vorankündigung; `till` ist das Ende der Anzeige einschließlich dieses
+  Tages (Liweco setzt das Ende auf 23:59:59.999 in Browser-Lokalzeit).
+  Die Daten dürfen bewusst vom tatsächlichen Schließungszeitraum abweichen,
+  müssen dann aber zum gewünschten Anzeigezeitraum passen.
+- `text`: Ausführlicher Popup-Text, beispielsweise Vertretung und
+  Wiedereröffnung. Nur bestätigte Angaben übernehmen. `short_text` als
+  vorhandenes Schemafeld erhalten; Liweco 3.0.3 verwendet es hier nicht.
+
+| Zeitpunkt | Aktuelles (`<liweco-news>`) | Popup (`<liweco-vacation-modal>`) |
+| --- | --- | --- |
+| Vor from | Titel | Nein |
+| Von from bis einschließlich till | Titel | Titel und text beim Seitenaufruf |
+| Nach till | Keine Anzeige dieser Meldung | Nein |
+| Ohne from, bis einschließlich till | Titel | Keine eigenständige Popup-Auslösung |
+
+Beispiel (fiktiver Zeitraum, nur den vacation-Eintrag ergänzen):
+
+```yaml
+vacation:
+  - from: '2027-07-12'
+    till: '2027-07-23'
+    title: 'Praxisurlaub vom 12. bis 23.07.2027'
+    short_text: ''
+    text: |-
+      Ab **26.07.2027** sind wir wieder für Sie da.
+```
+
+Für eine reine Meldung ohne Popup lasse `from` am Eintrag weg (alternativ
+`from: null`, falls das Kundenwerkzeug es zulässt). Verwende keinen
+erfundenen Starttermin. Das alte JSON-Schema verlangt zwar einen String
+für from; die Liweco-Laufzeit akzeptiert den fehlenden/null-Wert.
+Prüfe deshalb die Kompatibilität des verwendeten Editors. Bei mehreren
+gleichzeitigen Meldungen ist Vorsicht nötig: `isVacation()` ignoriert
+null-Starts, aber `getVacation()` wählt den ersten zeitlich passenden
+Eintrag ohne diesen Filter. Vermeide überlappende Popup-Zeiträume und
+prüfe die Auswahl insbesondere bei vorangestellten reinen Meldungen.
+
+**Formatierung:** Verwende in title und text einfachen Text sowie
+`**fett**`, `*kursiv*` und bei Bedarf `***fett-kursiv***`. In text sind
+Zeilenumbrüche (YAML-Block `|-`) und `---` als horizontale Trennlinie
+unterstützt. Es ist kein vollständiger Markdown-Renderer; keine
+Markdown-Überschriften, Links, Listen, Tabellen, Bilder oder eigenes HTML
+einfügen. Halte den Titel einzeilig und verständlich auch ohne Popup.
+
+**Integration prüfen:** Das Standardlayout übergibt die YAML-Daten in
+`0_blanc.html` als `window.openhours` und bindet das Popup in
+`2_script.html` ein. Die aktuelle Meldung benötigt
+`<liweco-news>Keine aktuellen Meldungen</liweco-news>` an der vorgesehenen
+Stelle im Seiteninhalt. Fehlt das Element in einem älteren Kundenlayout,
+erscheint dort keine Liste; nicht ungefragt ein neues Layout einbauen.
+Die Anzeige erfolgt bei Initialisierung anhand der Browserzeit, nicht
+durch einen Server-Zeitplan. Reine ISO-Datumsstrings werden beim Start
+als UTC interpretiert; keine sekundengenaue lokale Mitternacht versprechen.
+Prüfe die tatsächliche installierte Version, Anzeige vor/während/nach
+dem Zeitraum und eine Meldung ohne from in der Vorschau.
+
+Quellen: [YAML-Gerüst](../../_tpl/_root/docs/_data/openhours.yml),
+[Datentypen](../../_tpl/_root/docs/_data/openhours.yml.d.ts),
+[JSON-Schema](../../_tpl/_root/docs/_data/openhours.yml.d.json),
+[Liweco 3.0.3 Zeitsteuerung](https://github.com/leuffen/liweco-base/blob/eda00eea1e95a98ef523d8f085ded6d324dc6f47/src/business/office-hours.ts),
+[News](https://github.com/leuffen/liweco-base/blob/eda00eea1e95a98ef523d8f085ded6d324dc6f47/src/components/liweco-news.ts),
+[Popup](https://github.com/leuffen/liweco-base/blob/eda00eea1e95a98ef523d8f085ded6d324dc6f47/src/components/liweco-vacation-modal.ts),
+[Markdown-Konverter](https://github.com/leuffen/liweco-base/blob/eda00eea1e95a98ef523d8f085ded6d324dc6f47/src/helper/functions.ts).
 
 ## Texte und Bilder
 
