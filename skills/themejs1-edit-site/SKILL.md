@@ -168,6 +168,22 @@ Quellen: [YAML-Gerüst](../../_tpl/_root/docs/_data/openhours.yml),
   Übernimm die belegte URL; erfinde keine Zuschnitte
   oder Dateipfade. Alt-Texte beschreiben das Motiv; Stockpersonen dürfen nicht
   als tatsächliche Ärzte oder Mitarbeiter ausgegeben werden.
+- Verwende bei vorgeschlagenen oder ausgeführten Bildänderungen dasselbe Bild
+  oder Motiv auf einer Seite höchstens einmal, einschließlich Hero-Bild,
+  eingebetteter Bilder und Platzhalter. Prüfe alle vorhandenen und geplanten
+  Bildpositionen der Seite; andere URLs oder Zuschnitte desselben Bildes
+  zählen nicht als anderes Motiv. Wähle bei einer Doppelung ein anderes
+  passendes, belegtes Bild oder belasse ein vorhandenes Stockfoto, sofern es
+  keine neue Doppelung verursacht. Geschützte vorhandene Kundenbilder nicht
+  ungefragt ändern; bereits bestehende, nicht freigegebene Doppelungen melden.
+- Füge bei jedem Vorschlag für Bildänderungen und nach deren Umsetzung der
+  abschließenden Zusammenfassung eine vollständige Bildübersicht hinzu: Nenne
+  für jedes in Betracht gezogene Bild Dateiname, Pfad oder URL, die konkrete
+  Zielseite und Position (z. B. Hero oder Abschnittsüberschrift) und den Status
+  (vorgeschlagen, eingesetzt, unverändert belassen oder nicht verwendet).
+  Führe auch nicht verwendete Bilder mit kurzer Begründung und bewusst
+  beibehaltene Stockfotos auf. Unterscheide Vorschläge klar von tatsächlich
+  ausgeführten Änderungen; bei der Umsetzung die Zuordnungen am Ergebnis prüfen.
 
 ## Abschluss prüfen
 
