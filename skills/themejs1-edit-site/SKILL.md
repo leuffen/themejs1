@@ -22,7 +22,9 @@ description: >-
    Beachte in Altseiten sowohl `_shiller_instructions` als auch
    `_schiller_instructions`; erhalte diese und weitere
    `shiller`-/`schiller`-Metadaten.
-3. Prüfe die installierten Versionen und die tatsächliche Layout-Kette des
+3. Lies bei Änderungen an Front Matter, Navigation, Layouts oder Styles die
+   [Seitenmetadaten und Layout-Kette](references/front-matter-layouts.md).
+   Prüfe die installierten Versionen und die tatsächliche Layout-Kette des
    Kunden. Die Vorlagen im Paket sind Referenzen; kopierte Kundenlayouts können
    älter oder angepasst sein. Schreibe in die Kundenquellen, nicht in
    `node_modules`, generierte Bundles oder `_site`.
@@ -82,7 +84,11 @@ Stammdaten nicht im Fließtext. Ändere Rechtsseiten nur im beauftragten Umfang.
   im Dateinamen kennzeichnen hier Stock; der CDN-Hostname allein genügt nicht.
   Ersetze Kundenbilder nur bei ausdrücklichem Auftrag zum konkreten Bild.
 - Wähle Bilder bei beauftragten Bildänderungen aus dem Projektkontext oder
-  vorhandenen Referenzen. Übernimm die belegte URL; erfinde keine Zuschnitte
+  vorhandenen Referenzen. Lies bei fehlenden Bildern oder freigegebenem
+  Stockersatz den lokalen [Stockfoto-Katalog](references/bildvorlagen-stockfotos.md)
+  aus ThemeJS2. Wähle ein fachlich passendes Motiv; bei fehlendem belegtem
+  Personenporträt die passenden Personenplatzhalter aus dem Katalog nutzen.
+  Übernimm die belegte URL; erfinde keine Zuschnitte
   oder Dateipfade. Alt-Texte beschreiben das Motiv; Stockpersonen dürfen nicht
   als tatsächliche Ärzte oder Mitarbeiter ausgegeben werden.
 
